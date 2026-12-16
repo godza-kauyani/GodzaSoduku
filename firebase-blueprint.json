@@ -1,0 +1,238 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Lightweight per-user profile document without PII email storage.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display label (1-80 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "ActiveGame": {
+      "title": "ActiveGame",
+      "description": "Saved in-progress Sudoku puzzle state for resume across sessions and devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["EASY", "MEDIUM", "HARD", "EXPERT"],
+          "description": "Puzzle difficulty tier."
+        },
+        "puzzle": {
+          "type": "string",
+          "description": "81-character string of given clues (0 for empty, 1-9 for given)."
+        },
+        "solution": {
+          "type": "string",
+          "description": "81-character string of the unique verified solution (1-9)."
+        },
+        "board": {
+          "type": "string",
+          "description": "81-character string of current cell entries (0 for empty, 1-9 for filled)."
+        },
+        "notes": {
+          "type": "array",
+          "description": "81-element list of integer bitmasks (0..511) representing pencil candidates 1-9."
+        },
+        "elapsedSeconds": {
+          "type": "integer",
+          "description": "Elapsed active play time in seconds (0..359999)."
+        },
+        "mistakes": {
+          "type": "integer",
+          "description": "Mistakes made in this game (0..99)."
+        },
+        "hintsUsed": {
+          "type": "integer",
+          "description": "Hints applied in this game (0..81)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["IN_PROGRESS", "COMPLETED", "ABANDONED"],
+          "description": "Lifecycle state; locked once COMPLETED or ABANDONED."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "difficulty",
+        "puzzle",
+        "solution",
+        "board",
+        "notes",
+        "elapsedSeconds",
+        "mistakes",
+        "hintsUsed",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DifficultyStats": {
+      "title": "DifficultyStats",
+      "description": "Aggregate Sudoku statistics for a single difficulty tier.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["EASY", "MEDIUM", "HARD", "EXPERT"],
+          "description": "Difficulty tier matching the document ID."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total finished (won or abandoned) games."
+        },
+        "gamesWon": {
+          "type": "integer",
+          "description": "Total puzzles solved."
+        },
+        "totalWinSeconds": {
+          "type": "integer",
+          "description": "Cumulative solve time in seconds across won games."
+        },
+        "bestTimeSeconds": {
+          "type": "integer",
+          "description": "Optional fastest solve time in seconds (omitted until first win)."
+        },
+        "currentStreak": {
+          "type": "integer",
+          "description": "Current consecutive win streak for this difficulty."
+        },
+        "bestStreak": {
+          "type": "integer",
+          "description": "Best consecutive win streak for this difficulty."
+        },
+        "flawlessWins": {
+          "type": "integer",
+          "description": "Wins completed with zero mistakes and zero hints."
+        },
+        "totalHintsUsed": {
+          "type": "integer",
+          "description": "Total hints used across finished games."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "difficulty",
+        "gamesPlayed",
+        "gamesWon",
+        "totalWinSeconds",
+        "currentStreak",
+        "bestStreak",
+        "flawlessWins",
+        "totalHintsUsed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameRecord": {
+      "title": "GameRecord",
+      "description": "Immutable record of a completed or abandoned Sudoku game.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["EASY", "MEDIUM", "HARD", "EXPERT"],
+          "description": "Difficulty tier of the game."
+        },
+        "won": {
+          "type": "boolean",
+          "description": "True if the puzzle was solved, false if abandoned or ended."
+        },
+        "elapsedSeconds": {
+          "type": "integer",
+          "description": "Elapsed active play time in seconds (0..359999)."
+        },
+        "mistakes": {
+          "type": "integer",
+          "description": "Mistakes made during the game (0..99)."
+        },
+        "hintsUsed": {
+          "type": "integer",
+          "description": "Hints applied during the game (0..81)."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "difficulty",
+        "won",
+        "elapsedSeconds",
+        "mistakes",
+        "hintsUsed",
+        "completedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user lightweight profile document."
+    },
+    "/users/{userId}/activeGames/{gameId}": {
+      "schema": { "$ref": "#/entities/ActiveGame" },
+      "description": "User's active/resumable Sudoku game (document ID 'current')."
+    },
+    "/users/{userId}/stats/{difficultyId}": {
+      "schema": { "$ref": "#/entities/DifficultyStats" },
+      "description": "Aggregate per-difficulty Sudoku statistics (IDs: EASY, MEDIUM, HARD, EXPERT)."
+    },
+    "/users/{userId}/gameHistory/{recordId}": {
+      "schema": { "$ref": "#/entities/GameRecord" },
+      "description": "Immutable history of finished Sudoku games for trend charts and recent log."
+    }
+  }
+}

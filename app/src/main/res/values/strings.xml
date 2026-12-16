@@ -1,0 +1,192 @@
+<resources>
+    <string name="app_name">Kanso Sudoku</string>
+    <string name="app_tagline">Quiet logic, fresh every grid.</string>
+
+    <!-- Navigation -->
+    <string name="nav_play">Play</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_hero_description">Minimalist geometric ceramic Sudoku tiles in ivory, indigo, and amber</string>
+    <string name="auth_subtitle">Every puzzle is crafted on the spot with one unique solution. Sign in to sync your solve times, streaks, and active boards across devices.</string>
+    <string name="auth_feature_unique">Unique puzzles</string>
+    <string name="auth_feature_hints">Smart hints</string>
+    <string name="auth_feature_sync">Cloud stats</string>
+    <string name="auth_sign_in_google">Continue with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_privacy_note">Your games and statistics are stored privately under your Google account.</string>
+
+    <!-- Difficulties -->
+    <string name="difficulty_all">All</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_easy_subtitle">Gentle warm-up · 39–43 clues</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_medium_subtitle">Balanced deduction · 32–36 clues</string>
+    <string name="difficulty_hard">Hard</string>
+    <string name="difficulty_hard_subtitle">Deep scanning · 26–29 clues</string>
+    <string name="difficulty_expert">Expert</string>
+    <string name="difficulty_expert_subtitle">Sharp mastery · 22–25 clues</string>
+    <string name="difficulty_best_label">Best %1$s</string>
+    <string name="difficulty_no_best">No time yet</string>
+
+    <!-- Play Hub -->
+    <string name="hub_greeting_named">Welcome back, %1$s</string>
+    <string name="hub_greeting_default">Ready for a calm grid</string>
+    <string name="hub_streak_badge">%1$d streak</string>
+    <string name="hub_solved_badge">%1$d solved</string>
+    <string name="hub_continue_title">Continue Puzzle</string>
+    <string name="hub_continue_button">Resume</string>
+    <string name="hub_continue_progress">%1$d%% filled · %2$s</string>
+    <string name="hub_continue_mistakes">%1$d/%2$d mistakes</string>
+    <string name="hub_new_game_heading">New Puzzle</string>
+    <string name="hub_new_game_caption">Generated fresh with a verified unique solution</string>
+    <string name="hub_generating">Crafting puzzle…</string>
+    <string name="hub_replace_title">Replace active puzzle?</string>
+    <string name="hub_replace_body">You have a %1$s puzzle in progress (%2$d%% complete). Starting a new %3$s puzzle will close it.</string>
+    <string name="hub_replace_confirm">Start New</string>
+    <string name="hub_replace_cancel">Keep Playing</string>
+    <string name="hub_quick_theme_cd">Switch color theme</string>
+    <string name="hub_mini_board_cd">Preview of saved Sudoku board</string>
+
+    <!-- Game Screen -->
+    <string name="game_back_cd">Back to Play</string>
+    <string name="game_pause_cd">Pause game</string>
+    <string name="game_resume_cd">Resume game</string>
+    <string name="game_more_cd">More options</string>
+    <string name="game_mistakes_label">Mistakes %1$d/%2$d</string>
+    <string name="game_mistakes_unlimited">Mistakes %1$d</string>
+    <string name="game_action_undo">Undo</string>
+    <string name="game_action_erase">Erase</string>
+    <string name="game_action_notes">Notes</string>
+    <string name="game_action_notes_on">ON</string>
+    <string name="game_action_hint">Hint</string>
+    <string name="game_menu_auto_notes">Fill pencil notes</string>
+    <string name="game_menu_clear_notes">Clear all notes</string>
+    <string name="game_menu_restart">Restart puzzle</string>
+    <string name="game_menu_new_puzzle">New puzzle</string>
+    <string name="game_restart_title">Restart this puzzle?</string>
+    <string name="game_restart_body">All entered numbers, notes, mistakes, and the timer will reset to the beginning.</string>
+    <string name="game_restart_confirm">Restart</string>
+    <string name="game_paused_title">Paused</string>
+    <string name="game_paused_subtitle">Take a breather. Your progress is saved and the timer is stopped.</string>
+    <string name="game_paused_resume">Resume Puzzle</string>
+    <string name="game_paused_restart">Restart</string>
+    <string name="game_locked_digit_hint">Digit %1$d locked — tap cells to place. Long-press to unlock.</string>
+    <string name="game_digit_cd">Digit %1$d, %2$d remaining</string>
+    <string name="game_digit_done_cd">Digit %1$d completed</string>
+    <string name="game_cell_cd">Row %1$d, Column %2$d, %3$s</string>
+    <string name="game_cell_empty">empty</string>
+    <string name="game_cell_given">given %1$d</string>
+    <string name="game_cell_value">entered %1$d</string>
+    <string name="game_no_cell_selected">Tap an empty cell first</string>
+    <string name="game_all_notes_filled">Pencil notes filled</string>
+    <string name="game_all_notes_cleared">All notes cleared</string>
+    <string name="game_new_puzzle_title">Choose Difficulty</string>
+
+    <!-- Hints -->
+    <string name="hint_technique_fix">Fix Mistake</string>
+    <string name="hint_technique_naked_single">Naked Single</string>
+    <string name="hint_technique_hidden_single">Hidden Single</string>
+    <string name="hint_technique_naked_pair">Naked Pair</string>
+    <string name="hint_technique_smart_reveal">Smart Reveal</string>
+    <string name="hint_desc_fix">%1$s has an incorrect entry. Clear it or replace it with %2$d.</string>
+    <string name="hint_desc_naked_single">Every other digit appears in the same row, column, or box. Only %2$d fits in %1$s.</string>
+    <string name="hint_desc_hidden_single_row">In row %3$d, the only valid spot left for %2$d is %1$s.</string>
+    <string name="hint_desc_hidden_single_col">In column %3$d, the only valid spot left for %2$d is %1$s.</string>
+    <string name="hint_desc_hidden_single_box">In box %3$d, the only valid spot left for %2$d is %1$s.</string>
+    <string name="hint_desc_naked_pair">%1$s and %2$s can only hold %3$d or %4$d, so those digits can be removed from neighboring notes.</string>
+    <string name="hint_desc_smart_reveal">Advanced deduction required here. The verified digit for %1$s is %2$d.</string>
+    <string name="hint_apply_digit">Place %1$d</string>
+    <string name="hint_apply_fix">Fix to %1$d</string>
+    <string name="hint_apply_eliminate">Trim notes</string>
+    <string name="hint_dismiss_cd">Dismiss hint</string>
+    <string name="hint_none_available">Board is already complete</string>
+
+    <!-- Mistake Limit Dialog -->
+    <string name="mistakes_title">Three Mistakes Reached</string>
+    <string name="mistakes_body">You hit the 3-mistake limit on this %1$s puzzle. Undo your last entry, continue without a limit, or start fresh.</string>
+    <string name="mistakes_continue">Continue Anyway</string>
+    <string name="mistakes_undo">Undo Move</string>
+    <string name="mistakes_new_game">New Puzzle</string>
+
+    <!-- Victory Overlay -->
+    <string name="victory_crest_cd">Geometric victory crest</string>
+    <string name="victory_title">Puzzle Solved</string>
+    <string name="victory_new_best">New Personal Best</string>
+    <string name="victory_flawless">Flawless Solve</string>
+    <string name="victory_stat_time">Time</string>
+    <string name="victory_stat_mistakes">Mistakes</string>
+    <string name="victory_stat_hints">Hints</string>
+    <string name="victory_stat_streak">Streak</string>
+    <string name="victory_play_again">Play %1$s Again</string>
+    <string name="victory_view_stats">View Stats</string>
+    <string name="victory_back_home">Choose Difficulty</string>
+
+    <!-- Stats Screen -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_subtitle">Tracked automatically and synced to your account</string>
+    <string name="stats_kpi_won">Games Won</string>
+    <string name="stats_kpi_played_sub">of %1$d played</string>
+    <string name="stats_kpi_win_rate">Win Rate</string>
+    <string name="stats_kpi_best_time">Best Time</string>
+    <string name="stats_kpi_avg_time">Average Time</string>
+    <string name="stats_kpi_placeholder">--:--</string>
+    <string name="stats_streaks_title">Streaks &amp; Precision</string>
+    <string name="stats_current_streak">Current Streak</string>
+    <string name="stats_best_streak">Best Streak</string>
+    <string name="stats_flawless_wins">Flawless Wins</string>
+    <string name="stats_hints_used">Hints Used</string>
+    <string name="stats_trend_title">Recent Solve Times</string>
+    <string name="stats_trend_subtitle">Last %1$d wins · avg %2$s</string>
+    <string name="stats_trend_cd">Bar chart of recent Sudoku solve times</string>
+    <string name="stats_recent_title">Recent Games</string>
+    <string name="stats_outcome_won">Solved</string>
+    <string name="stats_outcome_ended">Unfinished</string>
+    <string name="stats_record_meta">%1$d mistakes · %2$d hints</string>
+    <string name="stats_empty_title">No games recorded yet</string>
+    <string name="stats_empty_body">Finish a puzzle to unlock your win rate, solve-time trend, streaks, and personal records.</string>
+    <string name="stats_empty_cta">Start a Puzzle</string>
+    <string name="stats_error_title">Could not load statistics</string>
+    <string name="stats_error_retry">Try restarting or checking your connection.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_synced_label">Cloud sync active</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_section_gameplay">Gameplay Assists</string>
+    <string name="settings_pref_highlight_same">Highlight matching numbers</string>
+    <string name="settings_pref_highlight_same_sub">Tint every cell sharing the selected digit</string>
+    <string name="settings_pref_highlight_peers">Highlight row, column &amp; box</string>
+    <string name="settings_pref_highlight_peers_sub">Shade intersecting houses around selection</string>
+    <string name="settings_pref_auto_notes">Auto-remove pencil notes</string>
+    <string name="settings_pref_auto_notes_sub">Clear matching notes in peers after placing</string>
+    <string name="settings_pref_conflicts">Show conflicts</string>
+    <string name="settings_pref_conflicts_sub">Highlight conflicting entries in vermilion</string>
+    <string name="settings_pref_check_solution">Check against solution</string>
+    <string name="settings_pref_check_solution_sub">Flag entries that differ from the unique solution</string>
+    <string name="settings_pref_mistake_limit">Mistake limit (3)</string>
+    <string name="settings_pref_mistake_limit_sub">Pause and prompt after three incorrect entries</string>
+    <string name="settings_pref_show_timer">Show timer</string>
+    <string name="settings_pref_show_timer_sub">Display elapsed time while playing</string>
+    <string name="settings_pref_hide_completed">Dim completed digits</string>
+    <string name="settings_pref_hide_completed_sub">Fade keypad numbers once all nine are placed</string>
+    <string name="settings_pref_haptics">Haptic feedback</string>
+    <string name="settings_pref_haptics_sub">Subtle tactile ticks on taps and entries</string>
+    <string name="settings_section_data">Data</string>
+    <string name="settings_reset_stats">Reset all statistics</string>
+    <string name="settings_reset_stats_sub">Deletes your win history, streaks, and best times</string>
+    <string name="settings_reset_title">Reset all statistics?</string>
+    <string name="settings_reset_body">This permanently removes your solve history, best times, and win streaks from your account. Active games are not deleted.</string>
+    <string name="settings_reset_confirm">Reset</string>
+    <string name="settings_stats_reset_done">Statistics cleared</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_sync_error">Sync failed: %1$s</string>
+    <string name="common_date_today">Today</string>
+    <string name="common_date_yesterday">Yesterday</string>
+</resources>

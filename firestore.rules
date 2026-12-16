@@ -1,0 +1,238 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidDifficulty(value) {
+      return value is string && value.size() >= 4 && value.size() <= 10 &&
+             value in ['EASY', 'MEDIUM', 'HARD', 'EXPERT'];
+    }
+
+    function isValidActiveGameStatus(value) {
+      return value is string && value.size() >= 9 && value.size() <= 20 &&
+             value in ['IN_PROGRESS', 'COMPLETED', 'ABANDONED'];
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['userId', 'displayName', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['userId', 'displayName', 'createdAt', 'updatedAt']) &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidActiveGame(data, userId) {
+      return data.keys().hasAll([
+               'userId', 'difficulty', 'puzzle', 'solution', 'board', 'notes',
+               'elapsedSeconds', 'mistakes', 'hintsUsed', 'status', 'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'userId', 'difficulty', 'puzzle', 'solution', 'board', 'notes',
+               'elapsedSeconds', 'mistakes', 'hintsUsed', 'status', 'createdAt', 'updatedAt'
+             ]) &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == userId &&
+             isValidDifficulty(data.difficulty) &&
+             data.puzzle is string && data.puzzle.size() == 81 && data.puzzle.matches('^[0-9]{81}$') &&
+             data.solution is string && data.solution.size() == 81 && data.solution.matches('^[1-9]{81}$') &&
+             data.board is string && data.board.size() == 81 && data.board.matches('^[0-9]{81}$') &&
+             data.notes is list && data.notes.size() == 81 &&
+             data.notes[0] is int && data.notes[0] >= 0 && data.notes[0] <= 511 &&
+             data.elapsedSeconds is int && data.elapsedSeconds >= 0 && data.elapsedSeconds <= 359999 &&
+             data.mistakes is int && data.mistakes >= 0 && data.mistakes <= 99 &&
+             data.hintsUsed is int && data.hintsUsed >= 0 && data.hintsUsed <= 81 &&
+             isValidActiveGameStatus(data.status) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDifficultyStats(data, userId, difficultyId) {
+      return data.keys().hasAll([
+               'userId', 'difficulty', 'gamesPlayed', 'gamesWon', 'totalWinSeconds',
+               'currentStreak', 'bestStreak', 'flawlessWins', 'totalHintsUsed',
+               'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'userId', 'difficulty', 'gamesPlayed', 'gamesWon', 'totalWinSeconds',
+               'bestTimeSeconds', 'currentStreak', 'bestStreak', 'flawlessWins',
+               'totalHintsUsed', 'createdAt', 'updatedAt'
+             ]) &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == userId &&
+             isValidDifficulty(data.difficulty) &&
+             data.difficulty == difficultyId &&
+             data.gamesPlayed is int && data.gamesPlayed >= 0 && data.gamesPlayed <= 1000000 &&
+             data.gamesWon is int && data.gamesWon >= 0 && data.gamesWon <= data.gamesPlayed &&
+             data.totalWinSeconds is int && data.totalWinSeconds >= 0 && data.totalWinSeconds <= 999999999 &&
+             (!('bestTimeSeconds' in data) || data.bestTimeSeconds == null ||
+               (data.bestTimeSeconds is int && data.bestTimeSeconds >= 1 && data.bestTimeSeconds <= 359999)) &&
+             data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 1000000 &&
+             data.bestStreak is int && data.bestStreak >= data.currentStreak && data.bestStreak <= 1000000 &&
+             data.flawlessWins is int && data.flawlessWins >= 0 && data.flawlessWins <= data.gamesWon &&
+             data.totalHintsUsed is int && data.totalHintsUsed >= 0 && data.totalHintsUsed <= 1000000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidGameRecord(data, userId) {
+      return data.keys().hasAll([
+               'userId', 'difficulty', 'won', 'elapsedSeconds',
+               'mistakes', 'hintsUsed', 'completedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'userId', 'difficulty', 'won', 'elapsedSeconds',
+               'mistakes', 'hintsUsed', 'completedAt'
+             ]) &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == userId &&
+             isValidDifficulty(data.difficulty) &&
+             data.won is bool &&
+             data.elapsedSeconds is int && data.elapsedSeconds >= 0 && data.elapsedSeconds <= 359999 &&
+             data.mistakes is int && data.mistakes >= 0 && data.mistakes <= 99 &&
+             data.hintsUsed is int && data.hintsUsed >= 0 && data.hintsUsed <= 81 &&
+             isValidTimestamp(data.completedAt);
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       isOwner(userId);
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       isOwner(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Saved active game (e.g., /users/{userId}/activeGames/current)
+      match /activeGames/{gameId} {
+        allow get: if isValidId(userId) && isValidId(gameId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidId(gameId) &&
+                         isValidActiveGame(incoming(), userId) &&
+                         isOwner(userId) &&
+                         incoming().status == 'IN_PROGRESS';
+
+        allow update: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidId(gameId) &&
+                         isValidActiveGame(incoming(), userId) &&
+                         isOwner(userId) &&
+                         existing().status == 'IN_PROGRESS' &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           // Action: Save move/timer progress on current puzzle
+                           (
+                             incoming().difficulty == existing().difficulty &&
+                             incoming().puzzle == existing().puzzle &&
+                             incoming().solution == existing().solution &&
+                             incoming().status == 'IN_PROGRESS' &&
+                             incoming().diff(existing()).affectedKeys().hasOnly([
+                               'board', 'notes', 'elapsedSeconds', 'mistakes', 'hintsUsed', 'updatedAt'
+                             ])
+                           ) ||
+                           // Action: Finalize current puzzle to terminal state
+                           (
+                             incoming().difficulty == existing().difficulty &&
+                             incoming().puzzle == existing().puzzle &&
+                             incoming().solution == existing().solution &&
+                             incoming().status in ['COMPLETED', 'ABANDONED'] &&
+                             incoming().diff(existing()).affectedKeys().hasOnly([
+                               'board', 'notes', 'elapsedSeconds', 'mistakes', 'hintsUsed', 'status', 'updatedAt'
+                             ])
+                           )
+                         );
+
+        allow delete: if isValidId(userId) && isValidId(gameId) && isOwner(userId);
+      }
+
+      // Per-difficulty aggregate stats
+      match /stats/{difficultyId} {
+        allow get: if isValidId(userId) && isValidDifficulty(difficultyId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidDifficulty(difficultyId) &&
+                         isValidDifficultyStats(incoming(), userId, difficultyId) &&
+                         isOwner(userId);
+
+        allow update: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidDifficulty(difficultyId) &&
+                         isValidDifficultyStats(incoming(), userId, difficultyId) &&
+                         isOwner(userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().difficulty == existing().difficulty &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'gamesPlayed', 'gamesWon', 'totalWinSeconds', 'bestTimeSeconds',
+                           'currentStreak', 'bestStreak', 'flawlessWins', 'totalHintsUsed', 'updatedAt'
+                         ]);
+
+        allow delete: if isValidId(userId) && isValidDifficulty(difficultyId) && isOwner(userId);
+      }
+
+      // Immutable completed/abandoned game history
+      match /gameHistory/{recordId} {
+        allow get: if isValidId(userId) && isValidId(recordId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidId(recordId) &&
+                         isValidGameRecord(incoming(), userId) &&
+                         isOwner(userId);
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId) && isValidId(recordId) && isOwner(userId);
+      }
+    }
+  }
+}
